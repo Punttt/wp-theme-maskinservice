@@ -5,16 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maskin service</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="icon" href="assets/favicon-256.png" type="image/png">
-    <script src="js/main.js" defer></script>
+    <meta charset="<?php bloginfo( 'charset' ); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php wp_head(); ?>
 </head>
 
 <body>
     <header>
         <div class="container">
-            <a href="index.html">
-                <img src="assets/maskin-service-logo.png" alt="Maskinservice – till startsidan">
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+                <img src="<?php echo esc_url( get_theme_file_uri( 'assets/maskin-service-logo.png' ) ); ?>" alt="Maskinservice – till startsidan">
             </a>
             <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Öppna meny">☰</button>
             <nav id="main-nav">
@@ -30,7 +30,7 @@
     </header>
     <main>
         <section class="hero">
-            <img src="assets/images/hero.avif" alt="Gul grävmaskin som gräver i jord">
+            <img src="<?php echo esc_url( get_theme_file_uri( 'assets/hero.avif' ) ); ?>" alt="Gul grävmaskin som gräver i jord">
             <div class="container">
                 <span class="eyebrow">Maskinentreprenad i Sundsvall</span>
                 <h1>Mark, maskin och transport.</h1>
@@ -44,17 +44,17 @@
                 <h2>Våra tjänster</h2>
                 <div class="grid">
                     <article class="card">
-                        <img src="assets/images/Galleri.avif" alt="Grävmaskin som schaktar vid en byggarbetsplats">
+                        <img src="<?php echo esc_url( get_theme_file_uri( 'assets/Galleri.avif' ) ); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
                         <h3>Mark & trädgård</h3>
                         <p>Markarbeten, schaktning, trädgårdsanläggning och alla typer av markprojekt.</p>
                     </article>
                     <article class="card">
-                        <img src="assets/images/Galleri.avif" alt="Grävmaskin som schaktar vid en byggarbetsplats">
+                        <img src="<?php echo esc_url( get_theme_file_uri( 'assets/Galleri.avif' ) ); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
                         <h3>Trädfällning</h3>
                         <p>Professionell trädfällning och röjning. Vi hanterar träd i alla storlekar på ett säkert och effektivt sätt.</p>
                     </article>
                     <article class="card">
-                        <img src="assets/images/Galleri.avif" alt="Grävmaskin som schaktar vid en byggarbetsplats">
+                        <img src="<?php echo esc_url( get_theme_file_uri( 'assets/Galleri.avif' ) ); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
                         <h3>transport</h3>
                         <p>Maskin- och materialtransporter med specialfordon. Vi hanterar tunga och skrymmande laster.</p>
                     </article>
@@ -77,21 +77,21 @@
                 <h2>Nyheter</h2>
                 <div class="grid">
                     <article class="card">
-                        <img src="assets/images/Galleri.avif" alt="Grävmaskin som schaktar vid en byggarbetsplats">
+                        <img src="<?php echo esc_url( get_theme_file_uri( 'assets/Galleri.avif' ) ); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
                         <time datetime="2026-11-20">20 november 2026</time>
                         <h3>Ny grävmaskin på plats inför vårsäsongen</h3>
                         <p>Vi har utökat maskinparken med en 14-tons grävmaskin som gör större markarbeten både snabbare och skonsammare för tomten.</p>
                         <a href="pages/nyhet.html">Läs artikel</a>
                     </article>
                     <article class="card">
-                        <img src="assets/images/Galleri.avif" alt="Grävmaskin som schaktar vid en byggarbetsplats">
+                        <img src="<?php echo esc_url( get_theme_file_uri( 'assets/Galleri.avif' ) ); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
                         <time datetime="2026-11-20">20 november 2026</time>
                         <h3>Vi har startat vinterns snöröjning</h3>
                         <p>Under vintern håller vi uppfarter, parkeringar och gårdar fria från snö åt både privatpersoner och företag i Sundsvall.</p>
                         <a href="pages/nyhet.html">Läs artikel</a>
                     </article>
                     <article class="card">
-                        <img src="assets/images/Galleri.avif" alt="Grävmaskin som schaktar vid en byggarbetsplats">
+                        <img src="<?php echo esc_url( get_theme_file_uri( 'assets/Galleri.avif' ) ); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
                         <time datetime="2026-11-20">20 november 2026</time>
                         <h3>Boka vårens trädgårdsarbeten i tid</h3>
                         <p>Planerar du en ny uppfart, dränering eller stenläggning till våren? Hör av dig redan nu, så hittar vi en tid som passar.</p>
@@ -105,7 +105,7 @@
         <div class="container">
             <div class="grid">
                 <div>
-                    <img class="footer-logo" src="assets/maskin-service-logo.png" alt="Maskinservice – till startsidan">
+                    <img class="footer-logo" src="<?php echo esc_url( get_theme_file_uri( 'assets/maskin-service-logo.png' ) ); ?>" alt="Maskinservice – till startsidan">
                     <p>Maskinservice - maskinentreprenaden i Sundsvall som hjälper med trädgård och transport.</p>
                 </div>
                 <div>
@@ -124,6 +124,7 @@
                 </div>
             </div>
         </div>
+        <?php wp_footer(); ?>
     </footer>
 </body>
 
