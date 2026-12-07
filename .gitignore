@@ -1,0 +1,12 @@
+# Operativsystem
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Beroenden och loggar (om verktyg som PHPCS installeras via Composer/npm)
+node_modules/
+vendor/
+*.log
