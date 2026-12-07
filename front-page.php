@@ -4,8 +4,18 @@
         <img src="<?php echo esc_url(get_theme_file_uri('assets/hero.avif')); ?>" alt="Gul grävmaskin som gräver i jord">
         <div class="container">
             <span class="eyebrow">Maskinentreprenad i Sundsvall</span>
-            <h1>Mark, maskin och transport.</h1>
-            <p>Maskinservice hjälper privatpersoner och företag runt om centrala Sundsvall. Från markarbeten, trädfällning till transporter.</p>
+            <?php
+            if (have_posts()) {
+                while (have_posts()) {
+                    the_post();
+                }
+            ?>
+                <h1><?php the_title(); ?></h1>
+                <p><?php the_content(); ?></p>
+            <?php
+
+            }
+            ?>
             <a href="pages/kontakt.html" class="btn">Kontakta oss</a>
         </div>
     </section>

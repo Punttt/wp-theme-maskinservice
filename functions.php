@@ -40,3 +40,14 @@ function maskinservice_enqueue_assets()
     );
 }
 add_action('wp_enqueue_scripts', 'maskinservice_enqueue_assets');
+
+// Aktiverar dynamisk headerbild
+add_theme_support("custom-header", [
+    "width" => 1600,
+    "height" => 940,
+    "flex-width" => true,
+    "flex-height" => true
+]);
+
+// Aktiverar utvald bild
+add_theme_support("post-thumbnails");
