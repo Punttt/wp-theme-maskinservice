@@ -24,21 +24,26 @@
             <span class="eyebrow">vad vi erbjuder</span>
             <h2>Våra tjänster</h2>
             <div class="grid">
-                <article class="card">
-                    <img src="<?php echo esc_url(get_theme_file_uri('assets/Galleri.avif')); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
-                    <h3>Mark & trädgård</h3>
-                    <p>Markarbeten, schaktning, trädgårdsanläggning och alla typer av markprojekt.</p>
-                </article>
-                <article class="card">
-                    <img src="<?php echo esc_url(get_theme_file_uri('assets/Galleri.avif')); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
-                    <h3>Trädfällning</h3>
-                    <p>Professionell trädfällning och röjning. Vi hanterar träd i alla storlekar på ett säkert och effektivt sätt.</p>
-                </article>
-                <article class="card">
-                    <img src="<?php echo esc_url(get_theme_file_uri('assets/Galleri.avif')); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
-                    <h3>transport</h3>
-                    <p>Maskin- och materialtransporter med specialfordon. Vi hanterar tunga och skrymmande laster.</p>
-                </article>
+                <?php
+                query_posts("category_name=tjanster&posts_per_page=3");
+
+                if (have_posts()) {
+                    while (have_posts()) {
+                        the_post();
+                ?>
+                        <article class="card">
+                            <?php
+                            if (has_post_thumbnail()) {
+                                the_post_thumbnail("medium");
+                            }
+                            ?>
+                            <h3><?php the_title(); ?></h3>
+                            <?php the_excerpt(); ?>
+                        </article>
+                <?php
+                    }
+                }
+                ?>
             </div>
             <a href="pages/tjanster.html" class="btn">Till våra tjänster</a>
         </div>
@@ -57,27 +62,24 @@
             <span class="eyebrow">Våra senaste nyheter</span>
             <h2>Nyheter</h2>
             <div class="grid">
-                <article class="card">
-                    <img src="<?php echo esc_url(get_theme_file_uri('assets/Galleri.avif')); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
-                    <time datetime="2026-11-20">20 november 2026</time>
-                    <h3>Ny grävmaskin på plats inför vårsäsongen</h3>
-                    <p>Vi har utökat maskinparken med en 14-tons grävmaskin som gör större markarbeten både snabbare och skonsammare för tomten.</p>
-                    <a href="pages/nyhet.html">Läs artikel</a>
-                </article>
-                <article class="card">
-                    <img src="<?php echo esc_url(get_theme_file_uri('assets/Galleri.avif')); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
-                    <time datetime="2026-11-20">20 november 2026</time>
-                    <h3>Vi har startat vinterns snöröjning</h3>
-                    <p>Under vintern håller vi uppfarter, parkeringar och gårdar fria från snö åt både privatpersoner och företag i Sundsvall.</p>
-                    <a href="pages/nyhet.html">Läs artikel</a>
-                </article>
-                <article class="card">
-                    <img src="<?php echo esc_url(get_theme_file_uri('assets/Galleri.avif')); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
-                    <time datetime="2026-11-20">20 november 2026</time>
-                    <h3>Boka vårens trädgårdsarbeten i tid</h3>
-                    <p>Planerar du en ny uppfart, dränering eller stenläggning till våren? Hör av dig redan nu, så hittar vi en tid som passar.</p>
-                    <a href="pages/nyhet.html">Läs artikel</a>
-                </article>
+                <?php
+                query_posts("category_name=nyheter&posts_per_page=3");
+
+                if (have_posts()) {
+                    while (have_posts()) {
+                        the_post();
+                ?>
+                        <article class="card">
+                            <img src="<?php echo esc_url(get_theme_file_uri('assets/Galleri.avif')); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
+                            <time><?php echo get_the_date(); ?></time>
+                            <h3><?php the_title(); ?></h3>
+                            <?php the_excerpt(); ?>
+                            <a href="<?php the_permalink(); ?>">Läs artikel</a>
+                        </article>
+                <?php
+                    }
+                }
+                ?>
             </div>
         </div>
     </section>
