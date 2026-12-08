@@ -68,11 +68,16 @@
             <h2>Nyheter</h2>
             <div class="grid">
                 <?php
-                query_posts("category_name=nyheter&posts_per_page=3");
+                $maskinservice_news = new WP_Query(
+                    array(
+                        'category_name'  => 'nyheter',
+                        'posts_per_page' => 3,
+                    )
+                );
 
-                if (have_posts()) {
-                    while (have_posts()) {
-                        the_post();
+                if ($maskinservice_news->have_posts()) {
+                    while ($maskinservice_news->have_posts()) {
+                        $maskinservice_news->the_post();
                 ?>
                         <article class="card">
                             <?php
@@ -80,13 +85,14 @@
                                 the_post_thumbnail("medium");
                             }
                             ?>
-                            <time><?php echo get_the_date(); ?></time>
+                            <time><?php echo esc_html(get_the_date()); ?></time>
                             <h3><?php the_title(); ?></h3>
                             <?php the_excerpt(); ?>
                             <a href="<?php the_permalink(); ?>">Läs artikel</a>
                         </article>
                 <?php
                     }
+                    wp_reset_postdata();
                 }
                 ?>
             </div>
