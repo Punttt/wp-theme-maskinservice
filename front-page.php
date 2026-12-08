@@ -70,7 +70,11 @@
                         the_post();
                 ?>
                         <article class="card">
-                            <img src="<?php echo esc_url(get_theme_file_uri('assets/Galleri.avif')); ?>" alt="Grävmaskin som schaktar vid en byggarbetsplats">
+                            <?php
+                            if (has_post_thumbnail()) {
+                                the_post_thumbnail("medium");
+                            }
+                            ?>
                             <time><?php echo get_the_date(); ?></time>
                             <h3><?php the_title(); ?></h3>
                             <?php the_excerpt(); ?>
