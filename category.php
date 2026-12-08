@@ -3,7 +3,7 @@
     <section class="section">
         <div class="container-md">
             <h1><?php single_cat_title(); ?></h1>
-            <p class="intro"><?php echo category_description(); ?></p>
+            <div class="intro"><?php echo category_description(); ?></div>
         </div>
     </section>
 
