@@ -26,11 +26,16 @@
             <h2>Våra tjänster</h2>
             <div class="grid">
                 <?php
-                query_posts("category_name=tjanster&posts_per_page=3");
+                $maskinservice_services_query = new WP_Query(
+                    array(
+                        'category_name'  => 'tjanster',
+                        'posts_per_page' => 3,
+                    )
+                );
 
-                if (have_posts()) {
-                    while (have_posts()) {
-                        the_post();
+                if ($maskinservice_services_query->have_posts()) {
+                    while ($maskinservice_services_query->have_posts()) {
+                        $maskinservice_services_query->the_post();
                 ?>
                         <article class="card">
                             <?php
@@ -43,6 +48,7 @@
                         </article>
                 <?php
                     }
+                    wp_reset_postdata();
                 }
                 ?>
             </div>
