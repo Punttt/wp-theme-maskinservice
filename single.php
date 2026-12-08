@@ -19,16 +19,18 @@
                 <div class="container">
                     <div class="grid-aside">
                         <article class="card main-content">
+                            <?php
+                            if (has_post_thumbnail()) {
+                                the_post_thumbnail("large");
+                            }
+                            ?>
                             <?php the_content(); ?>
                         </article>
-                        <aside class="card aside-panel">
-                            <h3>Innehållsförteckning</h3>
-                            <ul>
-                                <li><a href="#">Snabbare och skonsammare</a></li>
-                                <li><a href="#">Bättre för miljön</a></li>
-                                <li><a href="#">Boka in vårens projekt redan nu</a></li>
-                            </ul>
-                        </aside>
+                        <?php if (is_active_sidebar('sidebar-news')) : ?>
+                            <aside class="card aside-panel">
+                                <?php dynamic_sidebar('sidebar-news'); ?>
+                            </aside>
+                        <?php endif; ?>
                     </div>
                 </div>
             </section>

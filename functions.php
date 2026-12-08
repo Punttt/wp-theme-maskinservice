@@ -54,7 +54,26 @@ add_theme_support("post-thumbnails");
 
 
 // Aktiverar utdrag (excerpt) för sidor.
-function maskinservice_page_excerpt() {
-	add_post_type_support( 'page', 'excerpt' );
+function maskinservice_page_excerpt()
+{
+    add_post_type_support('page', 'excerpt');
 }
-add_action( 'init', 'maskinservice_page_excerpt' );
+add_action('init', 'maskinservice_page_excerpt');
+
+
+// Registrerar temats widget-areor.
+function maskinservice_register_sidebars()
+{
+    register_sidebar(
+        array(
+            'name'          => __('Sidopanel nyheter', 'maskinservice'),
+            'id'            => 'sidebar-news',
+            'description'   => __('Visas bredvid en nyhetsartikel.', 'maskinservice'),
+            'before_widget' => '<div id="%1$s" class="widget %2$s">',
+            'after_widget'  => '</div>',
+            'before_title'  => '<h3>',
+            'after_title'   => '</h3>',
+        )
+    );
+}
+add_action('widgets_init', 'maskinservice_register_sidebars');
