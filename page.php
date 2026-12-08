@@ -9,11 +9,12 @@
                 <div class="container-md">
                     <span class="eyebrow">Vad vi erbjuder</span>
                     <h1><?php the_title(); ?></h1>
-                    <p class="intro"><?php the_excerpt(); ?></p>
+                    <?php if (has_excerpt()) : ?>
+                        <p class="intro"><?php echo esc_html(get_the_excerpt()); ?></p>
+                    <?php endif; ?>
                 </div>
             </section>
 
-            <!-- 2. Tjänster -->
             <section class="section section--light">
                 <div class="container-md">
                     <div class="stack">

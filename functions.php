@@ -51,3 +51,10 @@ add_theme_support("custom-header", [
 
 // Aktiverar utvald bild
 add_theme_support("post-thumbnails");
+
+
+// Aktiverar utdrag (excerpt) för sidor.
+function maskinservice_page_excerpt() {
+	add_post_type_support( 'page', 'excerpt' );
+}
+add_action( 'init', 'maskinservice_page_excerpt' );
