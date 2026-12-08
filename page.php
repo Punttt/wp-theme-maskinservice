@@ -7,7 +7,6 @@
     ?>
             <section class="section">
                 <div class="container-md">
-                    <span class="eyebrow">Vad vi erbjuder</span>
                     <h1><?php the_title(); ?></h1>
                     <?php if (has_excerpt()) : ?>
                         <p class="intro"><?php echo esc_html(get_the_excerpt()); ?></p>
