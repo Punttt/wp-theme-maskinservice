@@ -12,11 +12,12 @@
             ?>
                 <h1><?php the_title(); ?></h1>
                 <p><?php the_content(); ?></p>
+                <?php $maskinservice_contact = get_page_by_path('kontakta-oss'); ?>
+                <a href="<?php echo esc_url(get_permalink($maskinservice_contact)); ?>" class="btn">Kontakta oss</a>
             <?php
 
             }
             ?>
-            <a href="pages/kontakt.html" class="btn">Kontakta oss</a>
         </div>
     </section>
     <section class="section section--light">
@@ -45,7 +46,10 @@
                 }
                 ?>
             </div>
-            <a href="pages/tjanster.html" class="btn">Till våra tjänster</a>
+            <?php $maskinservice_services = get_category_by_slug('tjanster'); ?>
+            <?php if ($maskinservice_services) : ?>
+                <a href="<?php echo esc_url(get_category_link($maskinservice_services)); ?>" class="btn">Till våra tjänster</a>
+            <?php endif; ?>
         </div>
     </section>
 
@@ -53,7 +57,8 @@
         <div class="container-md">
             <h2>Behöver du hjälp?</h2>
             <p>Berätta vad du behöver hjälp med, så återkommer vi inom två arbetsdagar.</p>
-            <a href="pages/kontakt.html" class="btn">Kontakta oss</a>
+            <?php $maskinservice_contact = get_page_by_path('kontakta-oss'); ?>
+            <a href="<?php echo esc_url(get_permalink($maskinservice_contact)); ?>" class="btn">Kontakta oss</a>
         </div>
     </section>
 
