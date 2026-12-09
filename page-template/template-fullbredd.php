@@ -15,6 +15,7 @@ get_header();
         while (have_posts()) {
             the_post();
     ?>
+            <!-- Rubrik och intro från sidans utdrag -->
             <section class="section">
                 <div class="container">
                     <h1><?php the_title(); ?></h1>
@@ -24,6 +25,7 @@ get_header();
                 </div>
             </section>
 
+            <!-- Sidans innehåll -->
             <section class="section section--light">
                 <div class="container">
                     <article class="card">

@@ -1,10 +1,19 @@
-<?php get_header(); ?>
+<?php
+/**
+ * Mall för en enskild nyhet.
+ *
+ * @package Maskinservice
+ */
+
+get_header();
+?>
 <main>
     <?php
     if (have_posts()) {
         while (have_posts()) {
             the_post();
     ?>
+            <!-- Datum, rubrik och intro -->
             <section class="section">
                 <div class="container-md">
                     <span class="eyebrow"><time><?php echo get_the_date(); ?></time></span>
@@ -18,6 +27,7 @@
             <section class="section section--light">
                 <div class="container">
                     <div class="grid-aside">
+                        <!-- Artikel med utvald bild -->
                         <article class="card main-content">
                             <?php
                             if (has_post_thumbnail()) {
@@ -26,6 +36,7 @@
                             ?>
                             <?php the_content(); ?>
                         </article>
+                        <!-- Sidopanel med widgets -->
                         <?php if (is_active_sidebar('sidebar-news')) : ?>
                             <aside class="card aside-panel">
                                 <?php dynamic_sidebar('sidebar-news'); ?>

@@ -1,5 +1,14 @@
-<?php get_header(); ?>
+<?php
+/**
+ * Startsidan.
+ *
+ * @package Maskinservice
+ */
+
+get_header();
+?>
 <main>
+    <!-- Hero: rubrik och text hämtas från startsidans innehåll -->
     <section class="hero">
         <img src="<?php echo esc_url(get_theme_file_uri('assets/hero.avif')); ?>" alt="Gul grävmaskin som gräver i jord">
         <div class="container">
@@ -12,6 +21,7 @@
             ?>
                 <h1><?php the_title(); ?></h1>
                 <p><?php the_content(); ?></p>
+                <?php // Länk till kontaktsidan. ?>
                 <?php $maskinservice_contact = get_page_by_path('kontakta-oss'); ?>
                 <a href="<?php echo esc_url(get_permalink($maskinservice_contact)); ?>" class="btn">Kontakta oss</a>
             <?php
@@ -20,12 +30,14 @@
             ?>
         </div>
     </section>
+    <!-- Tjänster -->
     <section class="section section--light">
         <div class="container">
             <span class="eyebrow">vad vi erbjuder</span>
             <h2>Våra tjänster</h2>
             <div class="grid">
                 <?php
+                // Hämtar de tre senaste tjänsterna.
                 $maskinservice_services_query = new WP_Query(
                     array(
                         'category_name'  => 'tjanster',
@@ -52,6 +64,7 @@
                 }
                 ?>
             </div>
+            <?php // Länk till kategorin Tjänster. ?>
             <?php $maskinservice_services = get_category_by_slug('tjanster'); ?>
             <?php if ($maskinservice_services) : ?>
                 <a href="<?php echo esc_url(get_category_link($maskinservice_services)); ?>" class="btn">Till våra tjänster</a>
@@ -59,6 +72,7 @@
         </div>
     </section>
 
+    <!-- Uppmaning till kontakt -->
     <section class="cta">
         <div class="container-md">
             <h2>Behöver du hjälp?</h2>
@@ -68,12 +82,14 @@
         </div>
     </section>
 
+    <!-- Senaste nyheterna -->
     <section class="section">
         <div class="container">
             <span class="eyebrow">Våra senaste nyheter</span>
             <h2>Nyheter</h2>
             <div class="grid">
                 <?php
+                // Hämtar de tre senaste nyheterna.
                 $maskinservice_news = new WP_Query(
                     array(
                         'category_name'  => 'nyheter',

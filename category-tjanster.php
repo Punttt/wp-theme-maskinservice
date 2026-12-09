@@ -1,5 +1,14 @@
-<?php get_header(); ?>
+<?php
+/**
+ * Mall för kategorin Tjänster.
+ *
+ * @package Maskinservice
+ */
+
+get_header();
+?>
 <main>
+    <!-- Kategorins namn och beskrivning -->
     <section class="section">
         <div class="container-md">
             <h1><?php single_cat_title(); ?></h1>
@@ -7,6 +16,7 @@
         </div>
     </section>
 
+    <!-- Inläggen i kategorin -->
     <section class="section  section--light">
         <div class="container-md">
             <div class="stack">

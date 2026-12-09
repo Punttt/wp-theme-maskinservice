@@ -7,7 +7,9 @@
  */
 
 
-// Registrerar temats menyplatser.
+/**
+ * Registrerar temats menyplatser.
+ */
 function maskinservice_register_menus()
 {
     register_nav_menus(
@@ -19,7 +21,9 @@ function maskinservice_register_menus()
 add_action('after_setup_theme', 'maskinservice_register_menus');
 
 
-// Laddar temats stilmall och JavaScript.
+/**
+ * Laddar temats stilmall och JavaScript.
+ */
 function maskinservice_enqueue_assets()
 {
     $version = wp_get_theme()->get('Version');
@@ -42,7 +46,9 @@ function maskinservice_enqueue_assets()
 add_action('wp_enqueue_scripts', 'maskinservice_enqueue_assets');
 
 
-// Aktiverar temastöd: sidtitel via WordPress och utvald bild.
+/**
+ * Aktiverar temastöd: sidtitel via WordPress och utvald bild.
+ */
 function maskinservice_theme_setup()
 {
     add_theme_support('title-tag');
@@ -51,7 +57,9 @@ function maskinservice_theme_setup()
 add_action('after_setup_theme', 'maskinservice_theme_setup');
 
 
-// Aktiverar utdrag (excerpt) för sidor.
+/**
+ * Aktiverar utdrag (excerpt) för sidor.
+ */
 function maskinservice_page_excerpt()
 {
     add_post_type_support('page', 'excerpt');
@@ -59,7 +67,9 @@ function maskinservice_page_excerpt()
 add_action('init', 'maskinservice_page_excerpt');
 
 
-// Registrerar temats widget-areor.
+/**
+ * Registrerar temats widget-areor.
+ */
 function maskinservice_register_sidebars()
 {
     register_sidebar(

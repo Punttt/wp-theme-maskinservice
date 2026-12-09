@@ -1,3 +1,10 @@
+<?php
+/**
+ * Sidhuvud: head, logotyp och huvudmeny.
+ *
+ * @package Maskinservice
+ */
+?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 
@@ -14,7 +21,9 @@
             <a href="<?php echo esc_url(home_url('/')); ?>">
                 <img src="<?php echo esc_url(get_theme_file_uri('assets/maskin-service-logo.png')); ?>" alt="Maskinservice – till startsidan">
             </a>
+            <!-- Menyknapp för mobil -->
             <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Öppna meny">☰</button>
+            <!-- Huvudmeny, hanteras under Utseende → Menyer -->
             <nav id="main-nav">
                 <?php
                 wp_nav_menu(
