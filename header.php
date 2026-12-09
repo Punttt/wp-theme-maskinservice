@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html <?php language_attributes(); ?>>
 
 <head>
-    <meta charset="UTF-8">
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php wp_head(); ?>
 </head>
 
-<body>
+<body <?php body_class(); ?>>
+    <?php wp_body_open(); ?>
     <header>
         <div class="container">
             <a href="<?php echo esc_url(home_url('/')); ?>">
