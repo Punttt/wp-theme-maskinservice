@@ -73,5 +73,16 @@ function maskinservice_register_sidebars()
             'after_title'   => '</h3>',
         )
     );
+    register_sidebar(
+        array(
+            'name'          => __('Sidopanel sidor', 'maskinservice'),
+            'id'            => 'sidebar-page',
+            'description'   => __('Visas bredvid innehållet på sidor med mallen Med sidomeny.', 'maskinservice'),
+            'before_widget' => '<div id="%1$s" class="widget %2$s">',
+            'after_widget'  => '</div>',
+            'before_title'  => '<h3>',
+            'after_title'   => '</h3>',
+        )
+    );
 }
 add_action('widgets_init', 'maskinservice_register_sidebars');

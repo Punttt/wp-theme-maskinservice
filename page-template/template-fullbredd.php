@@ -1,0 +1,39 @@
+<?php
+/**
+ * Template Name: Fullbredd
+ *
+ * Sidmall där innehållet tar hela containerns bredd.
+ *
+ * @package Maskinservice
+ */
+
+get_header();
+?>
+<main>
+    <?php
+    if (have_posts()) {
+        while (have_posts()) {
+            the_post();
+    ?>
+            <section class="section">
+                <div class="container">
+                    <h1><?php the_title(); ?></h1>
+                    <?php if (has_excerpt()) : ?>
+                        <p class="intro"><?php echo esc_html(get_the_excerpt()); ?></p>
+                    <?php endif; ?>
+                </div>
+            </section>
+
+            <section class="section section--light">
+                <div class="container">
+                    <article class="card">
+                        <?php the_content(); ?>
+                    </article>
+                </div>
+            </section>
+    <?php
+        }
+    }
+    ?>
+</main>
+<?php get_footer(); ?>
