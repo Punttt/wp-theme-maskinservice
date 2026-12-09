@@ -384,39 +384,17 @@ body > header img {
 }
 
 /* 8. Formulär
+   ==========================================================================
+   Kontaktformuläret skapas med Fluent Forms. Formulärets stil (fält,
+   etiketter och knapp) ligger i Fluent Forms → formuläret → Settings →
+   Custom CSS/JS, eftersom pluginets egna regler annars skriver över temat.
+   Här finns bara en bas så att alla formulärfält ärver sidans typsnitt.
    ========================================================================== */
-form {
-    display: grid;
-    gap: 16px;
-    padding: 32px;
-    background-color: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-}
-
-label {
-    display: block;
-    margin-bottom: 4px;
-    font-weight: 600;
-}
-
 input,
-textarea {
-    width: 100%;
-    padding: 12px;
+textarea,
+select,
+button {
     font: inherit;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-}
-
-input:focus,
-textarea:focus {
-    outline: 2px solid var(--color-accent);
-    border-color: var(--color-accent);
-}
-
-textarea {
-    min-height: 150px;
 }
 
 /* 9. Footer
