@@ -16,7 +16,7 @@ get_header();
             <!-- Datum, rubrik och intro -->
             <section class="section">
                 <div class="container-md">
-                    <span class="eyebrow"><time><?php echo get_the_date(); ?></time></span>
+                    <span class="eyebrow"><time><?php echo esc_html( get_the_date() ); ?></time></span>
                     <h1><?php the_title(); ?></h1>
                     <?php if (has_excerpt()) : ?>
                         <p class="intro"><?php echo esc_html(get_the_excerpt()); ?></p>
