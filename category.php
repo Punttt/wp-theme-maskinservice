@@ -31,9 +31,9 @@ get_header();
                                 the_post_thumbnail("medium");
                             }
                             ?>
-                            <time datetime="2026-11-20">20 november 2026</time>
+                            <time><?php echo get_the_date(); ?></time>
                             <h3><?php the_title(); ?></h3>
-                            <p><?php the_excerpt(); ?></p>
+                            <?php the_excerpt(); ?>
                             <a href="<?php the_permalink(); ?>">Läs artikel</a>
                         </article>
                 <?php
