@@ -4,6 +4,7 @@ Egenutvecklat WordPress-tema för det fiktiva företaget Maskinservice i Sundsva
 
 **Publicerad webbplats:** _länk läggs in här_
 **Statisk version (4.1):** https://github.com/Punttt/maskin-static
+**Publicerad webbplats (4.2):** https://pjwebb.se/
 
 ## Funktioner
 - Egen meny, logotyp och utvald bild för nyheter
